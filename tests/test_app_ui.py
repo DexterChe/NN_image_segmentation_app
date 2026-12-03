@@ -1,8 +1,12 @@
+from pathlib import Path
+
 from streamlit.testing.v1 import AppTest
+
+APP_PATH = Path(__file__).resolve().parent.parent / "app.py"
 
 
 def test_app_initial_screen_renders_all_workflow_tabs_without_errors():
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(APP_PATH))
 
     at.run(timeout=60)
 
